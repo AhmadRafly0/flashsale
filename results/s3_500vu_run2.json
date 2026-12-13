@@ -1,0 +1,166 @@
+{
+    "metrics": {
+        "http_req_receiving": {
+            "p(99)": 1.0208529999999996,
+            "avg": 0.07918220000000001,
+            "min": 0,
+            "med": 0,
+            "max": 3.9992,
+            "p(90)": 0.5122,
+            "p(95)": 0.57323
+        },
+        "data_sent": {
+            "count": 138892,
+            "rate": 44408.79741307852
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_duration": {
+            "p(95)": 102.2392,
+            "p(99)": 106.4611,
+            "avg": 40.84179410000007,
+            "min": 0,
+            "med": 23.0378,
+            "max": 112.2988,
+            "p(90)": 101.4917
+        },
+        "iteration_duration": {
+            "avg": 3084.386763399995,
+            "min": 3042.9354,
+            "med": 3084.3307,
+            "max": 3126.6045,
+            "p(90)": 3111.0901,
+            "p(95)": 3112.75392,
+            "p(99)": 3116.588
+        },
+        "http_reqs": {
+            "count": 1000,
+            "rate": 319.73617928374944
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 1000,
+            "value": 0
+        },
+        "flashsale_tcp_reused": {
+            "count": 500,
+            "rate": 159.86808964187472
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 102.2392,
+            "p(99)": 106.4611,
+            "avg": 40.84179410000007,
+            "min": 0,
+            "med": 23.0378,
+            "max": 112.2988,
+            "p(90)": 101.4917
+        },
+        "http_req_sending": {
+            "avg": 0.11013089999999998,
+            "min": 0,
+            "med": 0,
+            "max": 10.569,
+            "p(90)": 0,
+            "p(95)": 0.5139,
+            "p(99)": 1.0149
+        },
+        "vus_max": {
+            "value": 500,
+            "min": 500,
+            "max": 500
+        },
+        "flashsale_buy_duration": {
+            "p(90)": 102.2392,
+            "p(95)": 105.1172,
+            "p(99)": 106.4611,
+            "avg": 81.32509080000015,
+            "min": 44.8199,
+            "med": 81.1084,
+            "max": 112.2988
+        },
+        "vus": {
+            "value": 500,
+            "min": 500,
+            "max": 500
+        },
+        "flashsale_buy_elapsed_ms": {
+            "avg": 87.83,
+            "min": 46,
+            "med": 87,
+            "max": 128,
+            "p(90)": 113,
+            "p(95)": 116,
+            "p(99)": 119
+        },
+        "http_req_waiting": {
+            "p(90)": 100.9823,
+            "p(95)": 102.1174,
+            "p(99)": 105.469033,
+            "avg": 40.65248100000011,
+            "min": 0,
+            "med": 22.595,
+            "max": 106.4611
+        },
+        "checks": {
+            "passes": 500,
+            "fails": 0,
+            "value": 1
+        },
+        "data_received": {
+            "count": 161500,
+            "rate": 51637.39295432553
+        },
+        "http_req_connecting": {
+            "p(95)": 0.53523,
+            "p(99)": 0.62413,
+            "avg": 0.153671,
+            "min": 0,
+            "med": 0,
+            "max": 2.9972,
+            "p(90)": 0.52391
+        },
+        "http_req_blocked": {
+            "max": 2.9972,
+            "p(90)": 0.5270400000000001,
+            "p(95)": 0.5480449999999999,
+            "p(99)": 0.7665109999999998,
+            "avg": 0.18310019999999996,
+            "min": 0,
+            "med": 0
+        },
+        "flashsale_http_200": {
+            "rate": 159.86808964187472,
+            "count": 500
+        },
+        "iterations": {
+            "count": 500,
+            "rate": 159.86808964187472
+        }
+    },
+    "setup_data": {
+        "barrierEpochMs": 1795965040623,
+        "preconnectMs": 2000
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {
+            "valid business response (200 or 409)": {
+                "path": "::valid business response (200 or 409)",
+                "id": "400eeb1f9490cc6c5c0c4d195276e680",
+                "passes": 500,
+                "fails": 0,
+                "name": "valid business response (200 or 409)"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+}

@@ -1,0 +1,43 @@
+server:
+  port: 8080
+  tomcat:
+    max-connections: 10000
+    accept-count: 3000        # Wajib diperbesar dari default 100 agar lonjakan 2.500 VU tidak langsung drop
+    connection-timeout: 30s
+    keep-alive-timeout: 60s
+
+
+spring:
+  application:
+    name: flashsale
+
+
+  threads:
+    virtual:
+      enabled: true           # Mengaktifkan Java 21 Virtual Threads di Embedded Tomcat
+
+
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/flashsale_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta
+    username: root
+    password: rootpassword    # <-- GANTI sesuai password root MySQL 8.0 Anda
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: FlashSaleHikariPool
+      maximum-pool-size: 100  # Dijaga di bawah batas max_connections=300 di my.ini
+      minimum-idle: 50
+      connection-timeout: 30000
+      max-lifetime: 300000
+
+
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      timeout: 5s
+
+
+logging:
+  level:
+    root: WARN
+    com.eksperimen.flashsale: INFO
