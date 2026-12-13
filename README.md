@@ -10,7 +10,6 @@ Project ini adalah simulasi & benchmark sistem **Flash Sale** untuk membandingka
 | **S2** | `POST /api/v1/buy/mysql-pessimistic` | MySQL `SELECT ... FOR UPDATE` (`@Transactional`) | Konsisten (0 *overselling*), tetapi *row-lock contention* tinggi |
 | **S3** | `POST /api/v1/buy/redis-non-atomic` | Redis `GET` → validasi di aplikasi → `DECRBY` | Cepat (*in-memory*), tetapi tetap *overselling* karena non-atomik |
 | **S4a** | `POST /api/v1/buy/redis-lua` | Redis **Lua Script** atomik (`EVALSHA`) + insert order **sinkron** ke MySQL | Konsisten (0 *overselling*), 1 user maks 1 transaksi, throughput tinggi |
-| **S4b** | `POST /api/v1/buy/redis-lua-async` | Redis **Lua Script** atomik (`EVALSHA`) + insert order **asinkron** via thread pool | Konsisten di Redis, latensi paling rendah (eventual persistence ke MySQL) |
 
 ---
 
@@ -196,7 +195,7 @@ Invoke-RestMethod -Method Post `
 **Kemungkinan Respons HTTP:**
 - `200 OK` (`SUCCESS`) — Pembelian berhasil.
 - `409 Conflict` (`OUT_OF_STOCK`) — Stok habis atau tidak mencukupi.
-- `409 Conflict` (`ALREADY_PURCHASED`) — User sudah pernah membeli produk ini (khusus `redis-lua` & `redis-lua-async`).
+- `409 Conflict` (`ALREADY_PURCHASED`) — User sudah pernah membeli produk ini (khusus `redis-lua`).
 - `404 Not Found` (`NOT_FOUND`) — Produk tidak ditemukan di MySQL/Redis.
 - `400 Bad Request` (`BAD_REQUEST`) — Payload tidak valid.
 
@@ -223,7 +222,7 @@ Pastikan aplikasi Spring Boot tetap berjalan di port `8080`.
    ```powershell
    k6 run -e ENDPOINT=redis-lua -e VUS=500 --summary-export="results/manual_run.json" load_test.js
    ```
-   Nilai `ENDPOINT` yang tersedia: `mysql-naive`, `mysql-pessimistic`, `redis-non-atomic`, `redis-lua`, `redis-lua-async`.
+   Nilai `ENDPOINT` yang tersedia: `mysql-naive`, `mysql-pessimistic`, `redis-non-atomic`, `redis-lua`.
 
 3. **Audit konsistensi data** pasca-uji:
    ```powershell
@@ -241,8 +240,8 @@ Skrip `run_benchmark.ps1` akan otomatis menjalankan kombinasi **4 skenario** (`s
 
 Parameter opsional:
 ```powershell
-# Contoh: 5 replikasi, stok awal 100, jeda 5 detik, dan ikutkan S4b (redis-lua-async)
-.\run_benchmark.ps1 -InitialStock 100 -Replications 5 -CooldownSeconds 5 -IncludeAsyncS4b
+# Contoh: 5 replikasi, stok awal 100, jeda 5 detik
+.\run_benchmark.ps1 -InitialStock 100 -Replications 5 -CooldownSeconds 5
 ```
 
 Hasil mentah akan tersimpan di folder `results/`:
@@ -294,7 +293,7 @@ flashsale/
 │   ├── java/com/eksperimen/flashsale/
 │   │   ├── FlashSaleApplication.java          # Entry point Spring Boot
 │   │   ├── config/
-│   │   │   ├── AsyncConfig.java               # ThreadPoolTaskExecutor untuk S4b (async order writer)
+│   │   │   ├── AsyncConfig.java               # Konfigurasi ThreadPoolTaskExecutor
 │   │   │   └── RedisScriptConfig.java         # Registrasi Bean Lua Script (EVALSHA)
 │   │   ├── controller/
 │   │   │   ├── FlashSaleController.java       # Endpoint /api/v1/buy/*
@@ -302,7 +301,7 @@ flashsale/
 │   │   ├── dto/                               # BuyRequest & BuyResponse
 │   │   └── service/
 │   │       ├── BuyResult.java                 # Enum hasil transaksi
-│   │       └── FlashSaleService.java          # Implementasi logika S1, S2, S3, S4a, S4b
+│   │       └── FlashSaleService.java          # Implementasi logika S1, S2, S3, S4a
 │   └── resources/
 │       ├── application.yml                    # Konfigurasi Tomcat, Virtual Threads, MySQL & Redis
 │       └── scripts/deduct_stock.lua           # Lua Script atomik pengurangan stok & cek pembeli unik
